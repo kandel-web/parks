@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Providence City Center Rink — Providence Parks</title>
+  <meta name="description" content="Named one of USA TODAY's 10 Best Ice-Skating Rinks. Downtown Providence's year-round destination for skating, concerts, and community events — newly transformed with a shade sail and programmable lighting." />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .hero-bg { background-image: url('../images/park-153.jpg'); }
+
+    .rink-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .rink-stat {
+      background: var(--dark-olive);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .rink-stat .rs-num {
+      font-family: var(--font-head);
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--turf-green);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .rink-stat .rs-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.85;
+    }
+
+    .program-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .program-card {
+      background: var(--sand);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      border-top: 4px solid var(--turf-green);
+    }
+    .program-card .pc-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .program-card h4 {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--dark-olive);
+      margin-bottom: 0.3rem;
+    }
+    .program-card p {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+
+    .award-banner {
+      background: linear-gradient(135deg, var(--dark-olive), #3d5a1a);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .award-banner .award-icon { font-size: 3rem; flex-shrink: 0; }
+    .award-banner h3 {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+    .award-banner p { font-size: 0.9rem; opacity: 0.9; }
+    @media (max-width: 480px) { .award-banner { flex-direction: column; text-align: center; } }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+
+  <main id="main-content">
+    <div class="breadcrumb">
+      <div class="breadcrumb-inner">
+        <a href="../index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>Attractions</span>
+        <span class="breadcrumb-sep">›</span>
+        <span aria-current="page">Providence City Center Rink</span>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero sub-hero" aria-label="Providence City Center Rink">
+      <div class="hero-bg" role="img" aria-label="Providence City Center Rink with shade sail and lighting"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-eyebrow">Downtown Providence Attraction</span>
+        <h1>Providence City Center Rink</h1>
+        <p>Named one of USA TODAY's 10 Best Ice-Skating Rinks — downtown Providence's premier destination for ice skating, roller skating, concerts, and year-round community events. Newly transformed in 2025.</p>
+        <a href="#programs" class="hero-cta">Explore Programs</a>
+      </div>
+    </section>
+
+    <div class="detail-layout">
+      <article class="detail-main">
+
+        <!-- Award Banner -->
+        <div class="award-banner" role="complementary" aria-label="USA TODAY award">
+          <div class="award-icon" aria-hidden="true">🏆</div>
+          <div>
+            <h3>USA TODAY's 10 Best Ice-Skating Rinks</h3>
+            <p>The Providence City Center Rink was named one of the country's top ten ice-skating rinks — a national recognition of Providence's downtown gem.</p>
+          </div>
+        </div>
+
+        <h2>About the Rink</h2>
+        <p>The Providence City Center Rink continued its evolution in 2025, shifting from a period of major capital improvements to a dynamic rebuilding of programs, community activities, and downtown events. With the facility fully reopened, core skating programs returned at higher participation levels, and the rink delivered one of its most successful concert seasons to date.</p>
+        <p>Expanded partnerships, new themed activations, and a revitalized programming calendar helped re-establish the rink as a centerpiece of downtown life, drawing residents, students, families, and visitors back throughout all seasons.</p>
+
+        <h2>2025 Capital Improvements</h2>
+        <p>Two landmark infrastructure investments transformed the rink in 2025:</p>
+        <ul>
+          <li><strong>New shade sail structure</strong> — a $750,000 investment that provides weather protection, creates a signature visual element for the park, and enables expanded year-round programming</li>
+          <li><strong>State-of-the-art programmable lighting package</strong> — immersive LED lighting technology that transforms the rink's atmosphere, strengthens evening programming, and creates a visual landmark visible across downtown Providence</li>
+        </ul>
+        <p>Together, these improvements support long-term resilience, broaden year-round use, and position the rink as a premier destination for recreation, arts, and cultural events well into the future.</p>
+
+        <h2 id="programs">Programs &amp; Activities</h2>
+        <div class="program-cards" role="list" aria-label="Rink programs">
+          <div class="program-card" role="listitem">
+            <div class="pc-icon" aria-hidden="true">⛸️</div>
+            <h4>Ice Skating</h4>
+            <p>Open-skate sessions for all ages and skill levels. Skate rentals available on-site.</p>
+          </div>
+          <div class="program-card" role="listitem">
+            <div class="pc-icon" aria-hidden="true">🛼</div>
+            <h4>Roller Skating</h4>
+            <p>Roller Disco and Super Fun Athletic Club returned in 2025 following the facility's renovation.</p>
+          </div>
+          <div class="program-card" role="listitem">
+            <div class="pc-icon" aria-hidden="true">🎵</div>
+            <h4>Concerts &amp; Events</h4>
+            <p>One of the most successful concert seasons to date in 2025, with themed activations and live performances.</p>
+          </div>
+          <div class="program-card" role="listitem">
+            <div class="pc-icon" aria-hidden="true">🎂</div>
+            <h4>Birthday Parties</h4>
+            <p>Private rentals and birthday party packages available. 90 birthday parties held in 2025.</p>
+          </div>
+          <div class="program-card" role="listitem">
+            <div class="pc-icon" aria-hidden="true">🚗</div>
+            <h4>Ice Bumper Cars</h4>
+            <p>A fan-favorite seasonal attraction. 5,538 ice bumper car tickets sold in 2025.</p>
+          </div>
+          <div class="program-card" role="listitem">
+            <div class="pc-icon" aria-hidden="true">🏫</div>
+            <h4>School &amp; Group Programs</h4>
+            <p>Group and school program tickets available. 1,287 group program tickets sold in 2025.</p>
+          </div>
+          <div class="program-card" role="listitem">
+            <div class="pc-icon" aria-hidden="true">🌌</div>
+            <h4>Skating Through the Cosmos</h4>
+            <p>A signature collaboration with the Museum of Natural History, bringing science education to the ice.</p>
+          </div>
+          <div class="program-card" role="listitem">
+            <div class="pc-icon" aria-hidden="true">🎟️</div>
+            <h4>Memberships &amp; Season Passes</h4>
+            <p>120 memberships and season passes sold in 2025 for frequent visitors.</p>
+          </div>
+        </div>
+
+        <h2>2025 By the Numbers</h2>
+        <div class="rink-stats-grid" role="list" aria-label="Rink 2025 statistics">
+          <div class="rink-stat" role="listitem">
+            <div class="rs-num">25,707</div>
+            <div class="rs-label">Ice Skating Admissions</div>
+          </div>
+          <div class="rink-stat" role="listitem">
+            <div class="rs-num">27,346</div>
+            <div class="rs-label">Skate Rentals &amp; Services</div>
+          </div>
+          <div class="rink-stat" role="listitem">
+            <div class="rs-num">5,538</div>
+            <div class="rs-label">Ice Bumper Car Tickets</div>
+          </div>
+          <div class="rink-stat" role="listitem">
+            <div class="rs-num">1,060</div>
+            <div class="rs-label">Roller Skating Admissions</div>
+          </div>
+          <div class="rink-stat" role="listitem">
+            <div class="rs-num">1,287</div>
+            <div class="rs-label">Group &amp; School Tickets</div>
+          </div>
+          <div class="rink-stat" role="listitem">
+            <div class="rs-num">90</div>
+            <div class="rs-label">Birthday Parties &amp; Private Rentals</div>
+          </div>
+          <div class="rink-stat" role="listitem">
+            <div class="rs-num">120</div>
+            <div class="rs-label">Memberships &amp; Season Passes</div>
+          </div>
+          <div class="rink-stat" role="listitem">
+            <div class="rs-num">$5,130</div>
+            <div class="rs-label">Merchandise Sales</div>
+          </div>
+        </div>
+
+        <h2>Dining &amp; Concessions</h2>
+        <p>Subway holds a new five-year contract to provide food services at the Providence Rink and in downtown Providence — ensuring consistent, accessible dining options for visitors throughout the year, whether they're lacing up skates or catching a concert.</p>
+
+        <h2>Downtown Providence Connection</h2>
+        <p>The rink sits at the heart of downtown Providence, connected to the city's Riverwalk, Waterplace Park, and the broader network of parks and cultural institutions. Its new shade sail and programmable lighting make it a visual anchor of downtown day and night, strengthening the city's identity as a vibrant, year-round urban destination.</p>
+      </article>
+
+      <aside class="detail-sidebar">
+        <div class="sidebar-card">
+          <h4>Visit Information</h4>
+          <p><strong>Location:</strong><br />Kennedy Plaza area<br />Downtown Providence, RI</p>
+          <p style="margin-top:0.75rem;"><strong>Ice Season:</strong> Typically November–March</p>
+          <p style="margin-top:0.5rem;"><strong>Year-Round:</strong> Events, roller skating &amp; programming continue outside ice season.</p>
+          <p style="margin-top:0.75rem;"><strong>Admission &amp; Hours:</strong> [TBD — check providenceri.gov/parks for current schedule]</p>
+        </div>
+        <div class="sidebar-card">
+          <h4>2025 Award</h4>
+          <p>🏆 Named one of <strong>USA TODAY's 10 Best Ice-Skating Rinks</strong> in 2025 — a national honor for a beloved community landmark.</p>
+        </div>
+        <div class="sidebar-card">
+          <h4>Book a Party or Event</h4>
+          <p>The rink hosted <strong>90 birthday parties and private rentals</strong> in 2025. Contact Providence Parks to book your event.</p>
+        </div>
+        <div class="sidebar-card">
+          <h4>Food &amp; Concessions</h4>
+          <p>Subway operates on-site with a new five-year contract, providing food and beverages for skaters and event attendees.</p>
+        </div>
+        <div class="sidebar-card">
+          <h4>Getting There</h4>
+          <p>The rink is easily accessible from Kennedy Plaza by foot, bus, or RIPTA. Parking available in nearby downtown garages.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

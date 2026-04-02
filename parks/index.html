@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Parks — Providence Parks Department</title>
+  <meta name="description" content="Explore all 123+ parks and open spaces managed by the Providence Parks Department. Interactive map, park directory, and details on amenities across the city." />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    .hero-bg { background-image: url('../images/park-000.jpg'); }
+
+    /* Search/filter bar */
+    .parks-toolbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--sand);
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: var(--nav-height);
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .parks-toolbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+    .search-input-wrap::before {
+      content: '🔍';
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+    #park-search {
+      width: 100%;
+      padding: 0.65rem 1rem 0.65rem 2.5rem;
+      border: 2px solid var(--sand);
+      border-radius: 100px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: var(--transition);
+      background: var(--bg-light);
+    }
+    #park-search:focus { border-color: var(--turf-green); background: var(--white); }
+    .filter-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 0.45rem 1rem;
+      border-radius: 100px;
+      border: 2px solid var(--sand);
+      background: var(--white);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-mid);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--dark-olive);
+      border-color: var(--dark-olive);
+      color: var(--white);
+    }
+    .parks-count {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Full map */
+    #park-map-full {
+      width: 100%;
+      height: 480px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    /* Park card grid override */
+    .park-list-card .amenity-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.4rem;
+    }
+
+    /* Neighborhood section headings */
+    .neighborhood-group { margin-bottom: 2.5rem; }
+    .neighborhood-label {
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--dark-olive);
+      border-bottom: 2px solid var(--sand);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    #no-results {
+      display: none;
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-light);
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+
+  <main id="main-content">
+    <div class="breadcrumb">
+      <div class="breadcrumb-inner">
+        <a href="../index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span aria-current="page">Parks</span>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero sub-hero" aria-label="Parks directory">
+      <div class="hero-bg" role="img" aria-label="Providence park aerial view"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-eyebrow">Park Directory</span>
+        <h1>Providence Parks</h1>
+        <p>Explore 123+ parks, open spaces, athletic fields, playgrounds, and natural areas across Providence — one for every neighborhood.</p>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-bar" role="region" aria-label="Parks statistics">
+      <div class="stats-inner">
+        <div class="stat-item">
+          <div class="stat-num">123+</div>
+          <div class="stat-label">Parks &amp; Open Spaces</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">67</div>
+          <div class="stat-label">Parks with Playgrounds</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">26</div>
+          <div class="stat-label">Park Buildings</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">20</div>
+          <div class="stat-label">Fitness Equipment Locations</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">1</div>
+          <div class="stat-label">Dedicated Pickleball Court</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">435</div>
+          <div class="stat-label">Acres — Roger Williams Park</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map Section -->
+    <section class="section section-light" aria-labelledby="map-heading">
+      <div class="section-inner">
+        <div class="section-header center">
+          <span class="eyebrow">Interactive Map</span>
+          <h2 id="map-heading">Find a Park Near You</h2>
+          <p>Click any pin to see park details. Use the directory below to browse all parks by neighborhood.</p>
+        </div>
+        <div id="park-map-full" role="application" aria-label="Interactive map of all Providence parks"></div>
+      </div>
+    </section>
+
+    <!-- Park Directory -->
+    <section class="section" aria-labelledby="directory-heading">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="eyebrow">Full Directory</span>
+          <h2 id="directory-heading">All Parks</h2>
+          <p>Browse parks by name or filter by amenity. Click any park card to learn more.</p>
+        </div>
+
+        <!-- Toolbar (sticky) -->
+        <div class="parks-toolbar" role="search" aria-label="Park search and filter">
+          <div class="parks-toolbar-inner">
+            <div class="search-input-wrap">
+              <label for="park-search" class="sr-only">Search parks by name or neighborhood</label>
+              <input type="search" id="park-search" placeholder="Search parks…" autocomplete="off" />
+            </div>
+            <div class="filter-btns" role="group" aria-label="Filter by amenity">
+              <button class="filter-btn active" data-filter="all">All Parks</button>
+              <button class="filter-btn" data-filter="playground">Playground</button>
+              <button class="filter-btn" data-filter="splashpad">Splashpad</button>
+              <button class="filter-btn" data-filter="athletic">Athletic Fields</button>
+              <button class="filter-btn" data-filter="nature">Nature / Trails</button>
+            </div>
+            <span class="parks-count" aria-live="polite" id="parks-count">Showing 29 parks</span>
+          </div>
+        </div>
+
+        <div id="parks-grid" class="parks-list" style="margin-top: 2rem;" role="list" aria-label="Parks directory">
+          <!-- Injected by JS -->
+        </div>
+        <div id="no-results" role="status" aria-live="polite">No parks match your search. Try a different keyword.</div>
+      </div>
+    </section>
+
+    <!-- Callout: more parks -->
+    <div class="highlight-strip" role="complementary">
+      <div class="highlight-strip-inner">
+        <div>
+          <h2>Over 123 Parks Across Providence</h2>
+          <p>This directory highlights parks mentioned in the 2025 Annual Report. The full inventory includes athletic fields, cemeteries, conservation areas, and more.</p>
+        </div>
+        <a href="../index.html" class="strip-cta">Back to Home</a>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/map.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    // Init full map
+    window.addEventListener('load', () => initMap('park-map-full'));
+
+    // Build park cards
+    const grid = document.getElementById('parks-grid');
+    const countEl = document.getElementById('parks-count');
+    const searchInput = document.getElementById('park-search');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const noResults = document.getElementById('no-results');
+
+    const AMENITY_FILTERS = {
+      playground: ['Playground'],
+      splashpad: ['Splashpad', 'Mist'],
+      athletic: ['Athletic', 'Turf', 'Futsal', 'Ballfield', 'Basketball', 'Golf', 'Tennis', 'Pickleball', 'Bocce'],
+      nature: ['Trail', 'Natural', 'Conservation', 'Wildlife', 'Cemetery', 'Walking']
+    };
+
+    let currentFilter = 'all';
+    let currentSearch = '';
+
+    function buildCard(park) {
+      return `
+        <a href="${park.slug}.html" class="park-list-card fade-in" role="listitem"
+           data-name="${park.name.toLowerCase()}"
+           data-neighborhood="${park.neighborhood.toLowerCase()}"
+           data-amenities="${park.amenities.join(',').toLowerCase()}">
+          <h3>${park.name}</h3>
+          <div class="park-location">📍 ${park.neighborhood}</div>
+          <p style="font-size:0.83rem;color:var(--text-mid);line-height:1.5;margin-bottom:0.5rem;">${park.description.substring(0, 100)}…</p>
+          <div class="amenity-list">
+            ${park.amenities.slice(0, 4).map(a => `<span class="park-tag">${a}</span>`).join('')}
+            ${park.amenities.length > 4 ? `<span class="park-tag">+${park.amenities.length - 4} more</span>` : ''}
+          </div>
+        </a>`;
+    }
+
+    function filterParks() {
+      const query = currentSearch.toLowerCase();
+      let visible = 0;
+
+      grid.querySelectorAll('.park-list-card').forEach(card => {
+        const nameMatch = card.dataset.name.includes(query) || card.dataset.neighborhood.includes(query) || card.dataset.amenities.includes(query);
+        let amenityMatch = true;
+        if (currentFilter !== 'all') {
+          const terms = AMENITY_FILTERS[currentFilter] || [];
+          amenityMatch = terms.some(t => card.dataset.amenities.includes(t.toLowerCase()));
+        }
+        const show = nameMatch && amenityMatch;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+
+      countEl.textContent = `Showing ${visible} park${visible !== 1 ? 's' : ''}`;
+      noResults.style.display = visible === 0 ? 'block' : 'none';
+
+      // Trigger fade-in for visible cards
+      grid.querySelectorAll('.park-list-card[style=""]').forEach(el => {
+        setTimeout(() => el.classList.add('visible'), 50);
+      });
+    }
+
+    // Render all park cards
+    grid.innerHTML = PARKS_DATA.map(buildCard).join('');
+    countEl.textContent = `Showing ${PARKS_DATA.length} parks`;
+
+    // Animate initial cards
+    setTimeout(() => {
+      grid.querySelectorAll('.park-list-card').forEach((el, i) => {
+        setTimeout(() => el.classList.add('visible'), i * 40);
+      });
+    }, 100);
+
+    // Search
+    searchInput.addEventListener('input', (e) => {
+      currentSearch = e.target.value;
+      filterParks();
+    });
+
+    // Filter buttons
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        filterParks();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Providence Parks Department — City of Providence, RI</title>
+  <meta name="description" content="Discover Providence's 123 parks, green spaces, and natural treasures. The Providence Parks Department creates and maintains exceptional, accessible public spaces for all residents." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    .fade-in { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* Homepage hero specifics */
+    .hero-home { min-height: 600px; }
+    .hero-home .hero-bg {
+      background-image: url('images/park-058.jpg');
+      opacity: 0.5;
+    }
+
+    /* Mission strip */
+    .mission-strip {
+      background: var(--turf-green);
+      padding: 2.25rem 1.5rem;
+      color: white;
+    }
+    .mission-strip-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .mission-quote {
+      flex: 1;
+      min-width: 260px;
+      font-family: var(--font-head);
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.4;
+      font-style: italic;
+    }
+    .mission-quote cite {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-style: normal;
+      opacity: 0.85;
+      margin-top: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .mission-values {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .value-pill {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 100px;
+      padding: 0.4rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    /* Annual report callout */
+    .report-callout {
+      background: var(--sand);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .report-callout-icon { font-size: 4rem; flex-shrink: 0; }
+    .report-callout h3 {
+      font-family: var(--font-head);
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+      color: var(--text-dark);
+    }
+    .report-callout p { color: var(--text-mid); font-size: 0.95rem; }
+
+    /* News/highlights section */
+    .news-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+    }
+    .news-featured {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 380px;
+      display: flex;
+      align-items: flex-end;
+    }
+    .news-featured img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .news-featured-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 60%);
+    }
+    .news-featured-content {
+      position: relative;
+      padding: 2rem;
+      color: white;
+    }
+    .news-featured-content .news-tag {
+      display: inline-block;
+      background: var(--turf-green);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.25rem 0.75rem;
+      border-radius: 100px;
+      margin-bottom: 0.75rem;
+    }
+    .news-featured-content h3 {
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .news-list { display: flex; flex-direction: column; gap: 1rem; }
+    .news-item {
+      background: var(--bg-light);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      border-left: 4px solid var(--turf-green);
+      transition: var(--transition);
+    }
+    .news-item:hover { background: var(--sand); }
+    .news-item .news-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--turf-green);
+    }
+    .news-item h4 {
+      font-family: var(--font-head);
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0.25rem 0;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+    .news-item p { font-size: 0.83rem; color: var(--text-light); }
+
+    @media (max-width: 768px) {
+      .news-grid { grid-template-columns: 1fr; }
+      .report-callout { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ============ NAVIGATION ============ -->
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Providence Parks — Home">
+        <img src="providence-parks-logo-correctgreen.png" alt="Providence Parks logo" />
+        <div class="nav-logo-text">
+          <span class="dept-name">Providence Parks</span>
+          <span class="city-name">City of Providence, RI</span>
+        </div>
+      </a>
+
+      <div class="nav-links" role="list">
+        <div class="nav-dropdown" role="listitem">
+          <button aria-haspopup="true" aria-expanded="false">Divisions</button>
+          <ul class="dropdown-menu" role="menu">
+            <li><a href="divisions/forestry.html" role="menuitem">🌳 Forestry</a></li>
+            <li><a href="divisions/neighborhood-park-services.html" role="menuitem">🏞️ Neighborhood Park Services</a></li>
+            <li><a href="divisions/facilities-maintenance.html" role="menuitem">🔧 Facilities &amp; Maintenance</a></li>
+            <li><a href="divisions/design.html" role="menuitem">📐 Design &amp; Project Management</a></li>
+          </ul>
+        </div>
+        <div class="nav-dropdown" role="listitem">
+          <button aria-haspopup="true" aria-expanded="false">Attractions</button>
+          <ul class="dropdown-menu" role="menu">
+            <li><a href="attractions/museum-of-natural-history.html" role="menuitem">🦕 Museum of Natural History</a></li>
+            <li><a href="attractions/botanical-center.html" role="menuitem">🌸 Botanical Center</a></li>
+            <li><a href="attractions/zoo-gateway.html" role="menuitem">🦁 Roger Williams Park Zoo Gateway</a></li>
+            <li><a href="attractions/casino-betsey-williams.html" role="menuitem">🏛️ Casino &amp; Betsey Williams Cottage</a></li>
+            <li><a href="attractions/providence-rink.html" role="menuitem">⛸️ Providence City Center Rink</a></li>
+          </ul>
+        </div>
+        <a href="parks/index.html" role="listitem">Parks</a>
+        <a href="parks/north-burial-ground.html" role="listitem">North Burial Ground</a>
+        <a href="about.html" role="listitem">About</a>
+      </div>
+
+      <button class="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav-overlay" aria-hidden="true"></div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <button class="mobile-nav-close" aria-label="Close navigation">✕</button>
+    <div class="mobile-nav-section">
+      <h3>Divisions</h3>
+      <a href="divisions/forestry.html">🌳 Forestry</a>
+      <a href="divisions/neighborhood-park-services.html">🏞️ Neighborhood Park Services</a>
+      <a href="divisions/facilities-maintenance.html">🔧 Facilities &amp; Maintenance</a>
+      <a href="divisions/design.html">📐 Design &amp; Project Management</a>
+    </div>
+    <div class="mobile-nav-section">
+      <h3>Attractions</h3>
+      <a href="attractions/museum-of-natural-history.html">🦕 Museum of Natural History</a>
+      <a href="attractions/botanical-center.html">🌸 Botanical Center</a>
+      <a href="attractions/zoo-gateway.html">🦁 Zoo Gateway</a>
+      <a href="attractions/casino-betsey-williams.html">🏛️ Casino &amp; Betsey Williams Cottage</a>
+      <a href="attractions/providence-rink.html">⛸️ Providence City Center Rink</a>
+    </div>
+    <div class="mobile-nav-section">
+      <h3>Parks</h3>
+      <a href="parks/index.html">🗺️ All Parks &amp; Map</a>
+      <a href="parks/north-burial-ground.html">⚰️ North Burial Ground</a>
+    </div>
+    <div class="mobile-nav-section">
+      <h3>Department</h3>
+      <a href="about.html">ℹ️ About &amp; Strategic Plan</a>
+    </div>
+  </nav>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section class="hero hero-home" aria-label="Welcome to Providence Parks">
+      <div class="hero-bg" role="img" aria-label="Aerial view of Providence park greenspace"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-eyebrow">2025 Year in Review</span>
+        <h1>We Are Parks</h1>
+        <p>Serving 123 parks, open spaces, and natural areas across Providence. Every green space, every tree, every playground — maintained with pride for our community.</p>
+        <div>
+          <a href="parks/index.html" class="hero-cta">Explore Parks &amp; Map</a>
+          <a href="attractions/museum-of-natural-history.html" class="hero-cta hero-cta-outline">Our Attractions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar" role="region" aria-label="Department statistics">
+      <div class="stats-inner">
+        <div class="stat-item">
+          <div class="stat-num" data-target="123" data-suffix="+">123+</div>
+          <div class="stat-label">Parks &amp; Open Spaces</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="31000" data-suffix="+">31,000+</div>
+          <div class="stat-label">Street Trees Maintained</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="1638466" data-suffix=" lbs">1.6M lbs</div>
+          <div class="stat-label">CO₂ Captured by Trees</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="65000" data-suffix="+">65,000+</div>
+          <div class="stat-label">Free Meals Served in Parks</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-prefix="$" data-target="14.3" data-suffix="M">$14.3M</div>
+          <div class="stat-label">2025 Park Improvements</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="38">38th</div>
+          <div class="stat-label">Year as Tree City USA</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MISSION STRIP -->
+    <div class="mission-strip">
+      <div class="mission-strip-inner">
+        <blockquote class="mission-quote">
+          "We are the essence of Providence, where every park is not just a space, but a shared moment of connection in the lives of our community."
+          <cite>— Providence Parks Strategic Plan, 2025</cite>
+        </blockquote>
+        <div class="mission-values">
+          <span class="value-pill">Seeds of Stewardship</span>
+          <span class="value-pill">Roots of Providence</span>
+          <span class="value-pill">Branches of Belonging</span>
+          <span class="value-pill">Leaves of Innovation</span>
+          <span class="value-pill">Canopy of Care</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIVISIONS SECTION -->
+    <section class="section section-light" aria-labelledby="divisions-heading">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="eyebrow">How We Work</span>
+          <h2 id="divisions-heading">Our Divisions</h2>
+          <p>The Providence Parks Department is organized into specialized divisions — each playing a vital role in maintaining and enhancing the city's green spaces, trees, and public facilities.</p>
+        </div>
+        <div class="card-grid card-grid-2">
+          <a href="divisions/forestry.html" class="card" aria-label="Forestry Division">
+            <div class="card-image-placeholder division-card">🌳</div>
+            <div class="card-body">
+              <span class="card-tag">Division</span>
+              <h3>Forestry</h3>
+              <p>Maintaining over 31,000 street trees and park trees citywide, the Forestry Division protects Providence's urban canopy, capturing 1.6M lbs of CO₂ and earning the Tree City USA award for the 38th consecutive year.</p>
+              <span class="card-cta">Learn more</span>
+            </div>
+          </a>
+          <a href="divisions/neighborhood-park-services.html" class="card" aria-label="Neighborhood Park Services Division">
+            <div class="card-image-placeholder division-card">🏞️</div>
+            <div class="card-body">
+              <span class="card-tag">Division</span>
+              <h3>Neighborhood Park Services</h3>
+              <p>As the largest division, NPS maintains accessible, community-focused recreational spaces — from playgrounds and athletic fields to walking paths and seasonal snow removal across Providence.</p>
+              <span class="card-cta">Learn more</span>
+            </div>
+          </a>
+          <a href="divisions/facilities-maintenance.html" class="card" aria-label="Facilities and Maintenance Division">
+            <div class="card-image-placeholder division-card">🔧</div>
+            <div class="card-body">
+              <span class="card-tag">Division</span>
+              <h3>Facilities &amp; Maintenance</h3>
+              <p>Completing an average of 350 work orders per month across 26 buildings, the Maintenance team keeps Providence's parks infrastructure safe, welcoming, and operational year-round.</p>
+              <span class="card-cta">Learn more</span>
+            </div>
+          </a>
+          <a href="divisions/design.html" class="card" aria-label="Design and Project Management Division">
+            <div class="card-image-placeholder division-card">📐</div>
+            <div class="card-body">
+              <span class="card-tag">Division</span>
+              <h3>Design &amp; Project Management</h3>
+              <p>Leading placemaking and collaborative planning, the Design team delivered $14.3M in park improvements across 22 capital projects in 2025, grounded in sustainability and community engagement.</p>
+              <span class="card-cta">Learn more</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATTRACTIONS SECTION -->
+    <section class="section" aria-labelledby="attractions-heading">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="eyebrow">Destinations</span>
+          <h2 id="attractions-heading">World-Class Attractions</h2>
+          <p>Roger Williams Park is home to four distinct cultural destinations that welcome hundreds of thousands of visitors each year — from science education to botanical wonder.</p>
+        </div>
+        <div class="card-grid">
+          <a href="attractions/museum-of-natural-history.html" class="card">
+            <img src="images/park-133.jpg" alt="Museum of Natural History exterior" class="card-image" loading="lazy" />
+            <div class="card-body">
+              <span class="card-tag">Roger Williams Park</span>
+              <h3>Museum of Natural History &amp; Planetarium</h3>
+              <p>Providence's leading destination for science education, welcoming 39,785 visitors in 2025. Recently renovated with new exhibits, a transformed Planetarium, and updated exterior lighting.</p>
+              <span class="card-cta">Visit the Museum</span>
+            </div>
+          </a>
+          <a href="attractions/botanical-center.html" class="card">
+            <img src="images/park-030.jpg" alt="Botanical Center gardens" class="card-image" loading="lazy" />
+            <div class="card-body">
+              <span class="card-tag">Roger Williams Park</span>
+              <h3>Botanical Center</h3>
+              <p>Rhode Island's largest indoor display garden, seeing a 25% increase in visitors in 2025. Offering story hours, workshops, senior programs, and the beloved Fairy Garden Days event.</p>
+              <span class="card-cta">Visit the Botanical Center</span>
+            </div>
+          </a>
+          <a href="attractions/zoo-gateway.html" class="card">
+            <img src="images/park-057.jpg" alt="Roger Williams Park Zoo" class="card-image" loading="lazy" />
+            <div class="card-body">
+              <span class="card-tag">Roger Williams Park</span>
+              <h3>Roger Williams Park Zoo Gateway</h3>
+              <p>Home to 783 animals representing 127 species, the Zoo opened its new Penguin Point habitat in 2025 and continues to lead in conservation, education, and community engagement.</p>
+              <span class="card-cta">Visit the Zoo</span>
+            </div>
+          </a>
+          <a href="attractions/casino-betsey-williams.html" class="card">
+            <img src="images/park-162.jpg" alt="Roger Williams Park Casino" class="card-image" loading="lazy" />
+            <div class="card-body">
+              <span class="card-tag">Roger Williams Park</span>
+              <h3>Casino &amp; Betsey Williams Cottage</h3>
+              <p>A stunning historic venue at the heart of Roger Williams Park, now home to the Boathouse Café &amp; Bar. Host to 91 private and free events generating $98,852 in revenue in 2025.</p>
+              <span class="card-cta">Visit the Casino</span>
+            </div>
+          </a>
+          <a href="attractions/providence-rink.html" class="card">
+            <img src="images/park-153.jpg" alt="Providence City Center Rink with new shade sail" class="card-image" loading="lazy" />
+            <div class="card-body">
+              <span class="card-tag">Downtown Providence</span>
+              <h3>Providence City Center Rink</h3>
+              <p>Named one of USA TODAY's 10 Best Ice-Skating Rinks. Newly transformed in 2025 with a $750K shade sail and programmable lighting — a year-round destination for skating, concerts, and community events.</p>
+              <span class="card-cta">Visit the Rink</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS / NEWS -->
+    <section class="section section-sand" aria-labelledby="highlights-heading">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="eyebrow">2025 Highlights</span>
+          <h2 id="highlights-heading">A Year of Momentum</h2>
+          <p>From brand-new playgrounds to historic milestones, 2025 was a transformative year for Providence Parks.</p>
+        </div>
+        <div class="news-grid">
+          <div class="news-featured" role="img" aria-label="Neutaconkanut Park accessible playground">
+            <img src="images/park-059.jpg" alt="Children enjoying a renovated Providence playground" loading="lazy" />
+            <div class="news-featured-overlay"></div>
+            <div class="news-featured-content">
+              <span class="news-tag">Park Improvement</span>
+              <h3>Providence's First Fully Accessible Playground Opens at Neutaconkanut</h3>
+            </div>
+          </div>
+          <div class="news-list" role="list">
+            <div class="news-item" role="listitem">
+              <div class="news-tag">Forestry</div>
+              <h4>38th Consecutive Tree City USA Award</h4>
+              <p>Over 31,000 trees maintained; 523 new trees planted with community volunteers.</p>
+            </div>
+            <div class="news-item" role="listitem">
+              <div class="news-tag">Boathouse Café</div>
+              <h4>Boathouse Café &amp; Bar Opens in Roger Williams Park</h4>
+              <p>A long-awaited gathering place on the Clark Dalrymple Boathouse dock is now welcoming visitors.</p>
+            </div>
+            <div class="news-item" role="listitem">
+              <div class="news-tag">Community</div>
+              <h4>65,000+ Free Meals Served in City Parks</h4>
+              <p>Eat Play Learn ambassadors served meals across 35 parks, supporting families all summer.</p>
+            </div>
+            <div class="news-item" role="listitem">
+              <div class="news-tag">Operations</div>
+              <h4>$500K+ Saved Through In-House Project Work</h4>
+              <p>Operations teams took on capital projects originally slated for contractors, saving over half a million dollars.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP SECTION -->
+    <section class="section section-light" aria-labelledby="map-heading">
+      <div class="section-inner">
+        <div class="section-header center">
+          <span class="eyebrow">Interactive Map</span>
+          <h2 id="map-heading">Explore Providence's Parks</h2>
+          <p>Click any pin to learn about a park. Visit our full Parks directory for details on every location.</p>
+        </div>
+        <div class="map-container">
+          <div id="park-map" role="application" aria-label="Interactive map of Providence parks"></div>
+        </div>
+        <div style="text-align:center; margin-top:2rem;">
+          <a href="parks/index.html" class="btn btn-primary">View All Parks &amp; Full Directory →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNERS STRIP -->
+    <div class="highlight-strip" role="complementary" aria-label="Partners callout">
+      <div class="highlight-strip-inner">
+        <div>
+          <h2>20+ Community Partners &amp; Friend Groups</h2>
+          <p>From the Roger Williams Park Conservancy to neighborhood friend groups, our park system is strengthened by an extraordinary community of partners.</p>
+        </div>
+        <a href="parks/index.html" class="strip-cta" aria-label="View all parks and partners">See Our Parks</a>
+      </div>
+    </div>
+
+    <!-- ANNUAL REPORT CALLOUT -->
+    <section class="section section-sand" aria-label="Annual report callout">
+      <div class="section-inner">
+        <div class="report-callout">
+          <div class="report-callout-icon" aria-hidden="true">📋</div>
+          <div>
+            <h3>2025 Annual Report: Year in Review</h3>
+            <p>Explore the full story of Providence Parks in 2025 — from capital improvements and community partnerships to conservation wins and programming milestones. Read "We Are Parks."</p>
+            <a href="2025-Parks-Annual-Report.pdf" class="btn btn-primary mt-1" target="_blank" rel="noopener" aria-label="Download 2025 Annual Report PDF (opens in new tab)">Download Annual Report (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="prov-parks-logo-vert.png" alt="Providence Parks Department" class="footer-logo" loading="lazy" />
+          <p>Providence Parks creates and maintains exceptional, accessible green spaces that serve as the foundation for wellbeing, quality of life, and environmental stewardship in Providence, Rhode Island.</p>
+          <div class="footer-social" aria-label="Social media links">
+            <a href="#" class="social-btn" aria-label="Facebook">f</a>
+            <a href="#" class="social-btn" aria-label="Instagram">ig</a>
+            <a href="#" class="social-btn" aria-label="Twitter/X">𝕏</a>
+          </div>
+        </div>
+        <nav class="footer-col" aria-label="Divisions navigation">
+          <h4>Divisions</h4>
+          <ul>
+            <li><a href="divisions/forestry.html">Forestry</a></li>
+            <li><a href="divisions/neighborhood-park-services.html">Neighborhood Park Services</a></li>
+            <li><a href="divisions/facilities-maintenance.html">Facilities &amp; Maintenance</a></li>
+            <li><a href="divisions/design.html">Design &amp; Project Mgmt</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Attractions navigation">
+          <h4>Attractions</h4>
+          <ul>
+            <li><a href="attractions/museum-of-natural-history.html">Museum of Natural History</a></li>
+            <li><a href="attractions/botanical-center.html">Botanical Center</a></li>
+            <li><a href="attractions/zoo-gateway.html">Zoo Gateway Center</a></li>
+            <li><a href="attractions/casino-betsey-williams.html">Casino &amp; Betsey Williams Cottage</a></li>
+            <li><a href="attractions/providence-rink.html">Providence City Center Rink</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Other destinations navigation">
+          <h4>Also Visit</h4>
+          <ul>
+            <li><a href="parks/north-burial-ground.html">North Burial Ground</a></li>
+            <li><a href="parks/index.html">All Parks &amp; Map</a></li>
+            <li><a href="parks/triggs-memorial-golf.html">Triggs Golf Course</a></li>
+          </ul>
+        </nav>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <address>
+            Providence Parks Department<br />
+            City Hall, 25 Dorrance Street<br />
+            Providence, RI 02903<br /><br />
+            Superintendent: Wendy Nilsson<br />
+            <a href="tel:4014212489">[TBD] Contact Info</a>
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 City of Providence, RI. All rights reserved. Providence Parks Department.</p>
+        <span class="ada-badge" role="note" aria-label="Accessibility statement">
+          ♿ WCAG 2.1 AA Accessible
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    window.addEventListener('load', () => initMap('park-map'));
+  </script>
+
+</body>
+</html>

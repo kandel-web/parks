@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Providence Parks Department</title>
+  <meta name="description" content="Learn about the Providence Parks Department — our mission, strategic plan, ethos, board of commissioners, and management team. We are the essence of Providence." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+
+    /* ---- Hero ---- */
+    .hero-bg { background-image: url('images/park-058.jpg'); }
+
+    /* ---- Strategic Plan priorities ---- */
+    .priorities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .priority-card {
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      border-top: 5px solid var(--dark-olive);
+      transition: var(--transition);
+    }
+    .priority-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+    .priority-num {
+      display: inline-block;
+      background: var(--dark-olive);
+      color: var(--white);
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.25rem 0.75rem;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+    }
+    .priority-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--dark-olive);
+      margin-bottom: 0.85rem;
+    }
+    .priority-card ul {
+      list-style: none;
+      padding: 0;
+    }
+    .priority-card ul li {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--sand);
+      display: flex;
+      gap: 0.6rem;
+    }
+    .priority-card ul li:last-child { border-bottom: none; }
+    .priority-card ul li::before {
+      content: '→';
+      color: var(--turf-green);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* ---- Ethos section ---- */
+    .ethos-section {
+      background: var(--dark-olive);
+      color: var(--white);
+      padding: 5rem 1.5rem;
+    }
+    .ethos-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .ethos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .ethos-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      transition: var(--transition);
+    }
+    .ethos-card:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: var(--turf-green);
+    }
+    .ethos-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .ethos-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--new-leaf);
+      margin-bottom: 0.65rem;
+    }
+    .ethos-card p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.85);
+    }
+
+    /* ---- Design Thinking callout ---- */
+    .design-thinking-block {
+      background: var(--sand);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin-top: 3rem;
+    }
+    .dt-logo {
+      width: 110px;
+      height: 110px;
+      flex-shrink: 0;
+    }
+    .dt-text h3 {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--dark-olive);
+      margin-bottom: 0.6rem;
+    }
+    .dt-text p {
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+    @media (max-width: 600px) {
+      .design-thinking-block { flex-direction: column; text-align: center; }
+    }
+
+    /* ---- Superintendent's message ---- */
+    .message-block {
+      background: var(--bg-light);
+      border-left: 5px solid var(--turf-green);
+      border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+      padding: 2.25rem 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .message-block blockquote {
+      font-size: 1.08rem;
+      font-style: italic;
+      line-height: 1.75;
+      color: var(--text-mid);
+      margin: 0 0 1.25rem;
+    }
+    .message-attribution {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .attribution-avatar {
+      width: 48px;
+      height: 48px;
+      background: var(--dark-olive);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .attribution-name {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--dark-olive);
+    }
+    .attribution-title {
+      font-size: 0.82rem;
+      color: var(--text-light);
+    }
+
+    /* ---- Board / Team tables ---- */
+    .people-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .person-card {
+      background: var(--bg-light);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      border-top: 3px solid var(--turf-green);
+    }
+    .person-card .person-name {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      margin-bottom: 0.2rem;
+    }
+    .person-card .person-title {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      line-height: 1.4;
+    }
+    .person-card.commissioner { border-top-color: var(--dark-olive); }
+    .person-card.chair { border-top-color: var(--orange); }
+
+    /* ---- Purpose / Vision / Strategy cards ---- */
+    .pvs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .pvs-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .pvs-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+    }
+    .pvs-card.purpose::before  { background: var(--turf-green); }
+    .pvs-card.vision::before   { background: var(--dark-olive); }
+    .pvs-card.strategy::before { background: var(--orange); }
+    .pvs-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.6rem;
+    }
+    .pvs-card.purpose  .pvs-label { color: var(--turf-green); }
+    .pvs-card.vision   .pvs-label { color: var(--dark-olive); }
+    .pvs-card.strategy .pvs-label { color: var(--orange); }
+    .pvs-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 0.75rem;
+    }
+    .pvs-card p {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    /* ---- Annual report link block ---- */
+    .plan-doc-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      background: var(--sand);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .plan-doc-row img {
+      height: 80px;
+      width: auto;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+    }
+    .plan-doc-row h4 {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--dark-olive);
+      margin-bottom: 0.3rem;
+    }
+    .plan-doc-row p {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      margin-bottom: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+
+  <main id="main-content">
+    <div class="breadcrumb">
+      <div class="breadcrumb-inner">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span aria-current="page">About</span>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero sub-hero" aria-label="About Providence Parks">
+      <div class="hero-bg" role="img" aria-label="Aerial view of Providence park greenspace"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-eyebrow">About Us</span>
+        <h1>We Are Parks</h1>
+        <p>We are the essence of Providence — where every park is not just a space, but a shared moment of connection in the lives of our community.</p>
+      </div>
+    </section>
+
+    <!-- ============ SUPERINTENDENT'S MESSAGE ============ -->
+    <section class="section" aria-labelledby="message-heading">
+      <div class="section-inner">
+        <div style="display:grid; grid-template-columns: 1fr 380px; gap: 3rem; align-items: start;" class="detail-layout" style="padding:0;">
+          <div>
+            <span class="eyebrow">From the Superintendent</span>
+            <h2 id="message-heading" style="font-family:var(--font-head);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;color:var(--text-dark);margin-bottom:1.5rem;">A Year of Change, Momentum &amp; Fulfillment</h2>
+            <div class="message-block">
+              <blockquote>
+                "This was a year of change, momentum, and fulfillment. Long-term projects came to life, and our team grew even more cohesive, resilient and innovative. This work was amplified through partnerships with the community, non-profits, and interdepartmental collaboration. Everyone has a hand in making our parks, open spaces and tree canopy great."
+              </blockquote>
+              <div class="message-attribution">
+                <div class="attribution-avatar" aria-hidden="true">WN</div>
+                <div>
+                  <div class="attribution-name">Wendy Nilsson</div>
+                  <div class="attribution-title">Superintendent, Providence Parks Department</div>
+                </div>
+              </div>
+            </div>
+            <p style="color:var(--text-mid);line-height:1.75;margin-bottom:1rem;">The department began 2025 with a strategic planning process that brought together every member of the team — from staff to the Board of Park Commissioners — to define mission, goals, and values. That spirit of collaboration carried through every project, program, and partnership of the year.</p>
+            <p style="color:var(--text-mid);line-height:1.75;margin-bottom:1rem;">Across venues and programs, attendance and revenue grew — a reflection of the community's enthusiasm for parks and public space. Operations teams took on challenges originally slated for contractors, saving over <strong>$500,000</strong> on capital improvement projects. The Forestry team reached full staffing and earned the <strong>Tree City USA award for the 38th consecutive year</strong>.</p>
+            <p style="color:var(--text-mid);line-height:1.75;">Most of all, the quality, commitment, and expertise of every staff member shines through. Time and again, they stand with and for each other — and give their best for Providence.</p>
+          </div>
+          <aside>
+            <div class="sidebar-card">
+              <h4>Department Overview</h4>
+              <ul style="list-style:disc;padding-left:1.25rem;">
+                <li style="font-size:0.9rem;color:var(--text-mid);margin-bottom:0.4rem;">123+ parks &amp; open spaces managed</li>
+                <li style="font-size:0.9rem;color:var(--text-mid);margin-bottom:0.4rem;">31,000+ street trees maintained</li>
+                <li style="font-size:0.9rem;color:var(--text-mid);margin-bottom:0.4rem;">26 park buildings citywide</li>
+                <li style="font-size:0.9rem;color:var(--text-mid);margin-bottom:0.4rem;">350+ work orders completed monthly</li>
+                <li style="font-size:0.9rem;color:var(--text-mid);margin-bottom:0.4rem;">$14.3M in park improvements (2025)</li>
+                <li style="font-size:0.9rem;color:var(--text-mid);margin-bottom:0.4rem;">4 operational divisions</li>
+                <li style="font-size:0.9rem;color:var(--text-mid);">Part of City of Providence government</li>
+              </ul>
+            </div>
+            <div class="sidebar-card" style="margin-top:1rem;">
+              <h4>2025 Annual Report</h4>
+              <p style="font-size:0.88rem;color:var(--text-mid);margin-bottom:0.75rem;">Read the full "We Are Parks" year in review — 52 pages of projects, programs, partnerships, and milestones.</p>
+              <a href="2025-Parks-Annual-Report.pdf" class="btn btn-primary" style="font-size:0.85rem;padding:0.6rem 1.25rem;" target="_blank" rel="noopener">Download PDF</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PURPOSE / VISION / STRATEGY ============ -->
+    <section class="section section-light" aria-labelledby="mission-heading">
+      <div class="section-inner">
+        <div class="section-header center">
+          <span class="eyebrow">Strategic Plan</span>
+          <h2 id="mission-heading">Our Purpose, Vision &amp; Strategy</h2>
+          <p>Developed in 2025 through a department-wide planning process, our strategic plan unites every member of the team around a shared mission and three clear priorities.</p>
+        </div>
+        <div class="pvs-grid" role="list" aria-label="Purpose, vision and strategy">
+          <div class="pvs-card purpose" role="listitem">
+            <div class="pvs-label">Purpose — Why We Exist</div>
+            <h3>The Essence of Providence</h3>
+            <p>We are the essence of Providence, where every park is not just a space, but a shared moment of connection in the lives of our community. We create and maintain exceptional, accessible, responsive spaces that serve as the foundation for wellbeing, quality of life, and environmental stewardship. Providence parks are where lasting memories are made — reaching out through generations as part of our city's living legacy.</p>
+          </div>
+          <div class="pvs-card vision" role="listitem">
+            <div class="pvs-label">Vision — What We're Striving to Accomplish</div>
+            <h3>The City's Most Cherished Asset</h3>
+            <p>To be the city's most cherished asset, creating parks that are more than spaces — they are living parts of Providence that reflect our shared history, our diverse present, and our future aspirations.</p>
+          </div>
+          <div class="pvs-card strategy" role="listitem">
+            <div class="pvs-label">Strategy — Our Roadmap for the Future</div>
+            <h3>Three Priorities Guide Our Work</h3>
+            <p>Our strategy is organized around three priorities: maximizing the value of our parks, sharing our story, and building a generative future through sustainable partnerships and diversified resources.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THREE PRIORITIES ============ -->
+    <section class="section" aria-labelledby="priorities-heading">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="eyebrow">Strategic Priorities</span>
+          <h2 id="priorities-heading">Three Priorities for Providence Parks</h2>
+          <p>Our strategic plan, developed collaboratively in 2025, guides our work across every division and every park in the city.</p>
+        </div>
+
+        <div class="plan-doc-row" role="complementary" aria-label="Strategic plan document">
+          <img src="strategic-plan-cover.png" alt="Providence Parks Strategic Plan cover" />
+          <div>
+            <h4>2025 Strategic Plan</h4>
+            <p>Developed through a department-wide planning process bringing together staff, managers, and the Board of Park Commissioners to define our shared mission, goals, and values.</p>
+          </div>
+        </div>
+
+        <div class="priorities-grid" role="list" aria-label="Strategic plan priorities">
+          <div class="priority-card" role="listitem">
+            <span class="priority-num">Priority 1</span>
+            <h3>Maximize Our Parks' Value</h3>
+            <ul>
+              <li>Maximize the value of investments by transitioning from new construction to ongoing excellence, ensuring parks continue to feel fresh and valuable over time</li>
+              <li>Plan for the lifecycle of park assets and amenities by developing holistic, proactive strategies for long-term functionality and sustainability</li>
+              <li>Highlight the value of past investments through visible, high-quality upkeep that excites and engages the community</li>
+              <li>Build on our foundation with upgrades and programming that adapt to evolving community needs, enhance accessibility, and increase the value and impact of parks over time</li>
+            </ul>
+          </div>
+          <div class="priority-card" role="listitem">
+            <span class="priority-num">Priority 2</span>
+            <h3>Share Our Story</h3>
+            <ul>
+              <li>Foster a deep sense of ownership and pride by building a compelling narrative around the parks' importance to the community and their role in enhancing public wellbeing</li>
+              <li>Inspire community pride and build momentum by celebrating our natural assets, park investments, and venues — engaging residents and welcoming visitors from near and far</li>
+              <li>Create consistent, unified messaging to showcase how parks serve as community anchors and contributors to well-being</li>
+              <li>Evaluate and demonstrate the impact of the Parks Department using meaningful data to highlight outcomes to the public, policymakers, and funders</li>
+            </ul>
+          </div>
+          <div class="priority-card" role="listitem">
+            <span class="priority-num">Priority 3</span>
+            <h3>Build a Generative Future</h3>
+            <ul>
+              <li>Cultivate strategic partnerships, diversify revenue streams, and plan proactively to ensure long-term sustainability and continuing meaningful impact</li>
+              <li>Plan for long-term sustainability by diversifying budgets for park upgrades, ensuring financial nimbleness for future needs</li>
+              <li>Collaborate effectively to amplify resources and support iconic projects while laying the groundwork for future initiatives</li>
+              <li>Expand revenue through diverse sources that align with the department's mission</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ETHOS ============ -->
+    <section class="ethos-section" aria-labelledby="ethos-heading">
+      <div class="ethos-inner">
+        <div class="section-header center">
+          <span class="eyebrow" style="color:var(--new-leaf);">Our Ethos</span>
+          <h2 id="ethos-heading" style="color:var(--white);">The Values That Ground Us</h2>
+          <p style="color:rgba(255,255,255,0.8);max-width:600px;margin:0 auto;">Six principles — drawn directly from the 2025 Strategic Plan — express who we are, how we work, and why we show up for Providence every day.</p>
+        </div>
+
+        <div class="ethos-grid" role="list" aria-label="Department ethos values">
+          <div class="ethos-card" role="listitem">
+            <span class="ethos-icon" aria-hidden="true">🌱</span>
+            <h3>Seeds of Stewardship</h3>
+            <p>We see the land as a partner — not a backdrop. We care for our parks in relationship with the environment and the community, making decisions that support both ecological health and personal wellbeing, now and into the future.</p>
+          </div>
+          <div class="ethos-card" role="listitem">
+            <span class="ethos-icon" aria-hidden="true">🌳</span>
+            <h3>Roots of Providence</h3>
+            <p>Our parks are the roots of our city. They provide places where people connect, grow, and find respite, enriching the city across generations.</p>
+          </div>
+          <div class="ethos-card" role="listitem">
+            <span class="ethos-icon" aria-hidden="true">🌀</span>
+            <h3>Rings of Reliability</h3>
+            <p>Our work builds year after year, like the rings of a tree — steady and enduring. This reliability is the foundation of public trust and the continued success of Providence's parks.</p>
+          </div>
+          <div class="ethos-card" role="listitem">
+            <span class="ethos-icon" aria-hidden="true">🌿</span>
+            <h3>Branches of Belonging</h3>
+            <p>We believe parks should reflect the diversity of Providence. We are committed to equity and inclusion — ensuring that everyone, in every neighborhood, has access to welcoming, vibrant, and safe public spaces.</p>
+          </div>
+          <div class="ethos-card" role="listitem">
+            <span class="ethos-icon" aria-hidden="true">🍃</span>
+            <h3>Leaves of Innovation</h3>
+            <p>We embrace creative, forward-thinking approaches to caring for our parks. From sustainable practices to new technologies and evolving methods, we grow through continuous learning and improvement.</p>
+          </div>
+          <div class="ethos-card" role="listitem">
+            <span class="ethos-icon" aria-hidden="true">🌲</span>
+            <h3>Canopy of Care</h3>
+            <p>Just as a forest canopy offers shelter and connection, our Parks Department nurtures the city. By investing in our teams and offering programs that support our neighbors, we show that when we care for Parks, our city thrives.</p>
+          </div>
+        </div>
+
+        <!-- Design Thinking block -->
+        <div class="design-thinking-block" role="complementary" aria-label="Design thinking and logo meaning">
+          <img src="providence-parks-logo-correctgreen.png" alt="Providence Parks logo — a tree combined with the letter P" class="dt-logo" />
+          <div class="dt-text">
+            <h3>Design Thinking: The Providence Parks Logo</h3>
+            <p>The Parks Department logo is a tree combined with the letter P — standing for both Providence and Parks. The Parks Department is a tree with our community at the center as the roots that ground us. Each circular bough represents collaboration, trust, and the exchange of ideas. Together, these overlapping circles create a broad, interwoven canopy that supports and strengthens our city. We are resilient, always growing, anchored in service, and reaching toward a shared future.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOARD OF COMMISSIONERS ============ -->
+    <section class="section section-light" aria-labelledby="board-heading">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="eyebrow">Governance</span>
+          <h2 id="board-heading">Board of Park Commissioners</h2>
+          <p>The Board of Park Commissioners provides oversight and strategic guidance for the Providence Parks Department, ensuring that parks continue to serve the needs of all Providence residents.</p>
+        </div>
+        <div class="people-grid" role="list" aria-label="Board of Park Commissioners">
+          <div class="person-card chair" role="listitem">
+            <div class="person-name">Mayor Brett P. Smiley</div>
+            <div class="person-title">Chairman, Board of Park Commissioners</div>
+          </div>
+          <div class="person-card" role="listitem">
+            <div class="person-name">Council President Pro-Tempore Juan M. Pichardo</div>
+            <div class="person-title">Commissioner</div>
+          </div>
+          <div class="person-card commissioner" role="listitem">
+            <div class="person-name">Councilor Sue R. AnderBois</div>
+            <div class="person-title">Commissioner</div>
+          </div>
+          <div class="person-card commissioner" role="listitem">
+            <div class="person-name">Commissioner Justin Holland</div>
+            <div class="person-title">Commissioner</div>
+          </div>
+          <div class="person-card commissioner" role="listitem">
+            <div class="person-name">Commissioner Sara McConnell</div>
+            <div class="person-title">Commissioner</div>
+          </div>
+          <div class="person-card commissioner" role="listitem">
+            <div class="person-name">Commissioner Randall Rice</div>
+            <div class="person-title">Commissioner</div>
+          </div>
+          <div class="person-card commissioner" role="listitem">
+            <div class="person-name">Commissioner Elizabeth Gordon-Martin</div>
+            <div class="person-title">Commissioner</div>
+          </div>
+          <div class="person-card" style="border-top-color:var(--turf-green);" role="listitem">
+            <div class="person-name">Wendy Nilsson</div>
+            <div class="person-title">Superintendent, Providence Parks</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MANAGEMENT TEAM ============ -->
+    <section class="section" aria-labelledby="team-heading">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="eyebrow">Leadership</span>
+          <h2 id="team-heading">Department Management Team</h2>
+          <p>A dedicated team of professionals guiding Providence Parks across every division, program, and park in the city.</p>
+        </div>
+        <div class="people-grid" role="list" aria-label="Department management team">
+          <div class="person-card" role="listitem">
+            <div class="person-name">Wendy Nilsson</div>
+            <div class="person-title">Superintendent</div>
+          </div>
+          <div class="person-card" role="listitem">
+            <div class="person-name">Kristin Andel</div>
+            <div class="person-title">Deputy Superintendent</div>
+          </div>
+          <div class="person-card" role="listitem">
+            <div class="person-name">Lee Ann Freitas</div>
+            <div class="person-title">Management Team</div>
+          </div>
+          <div class="person-card" role="listitem">
+            <div class="person-name">Nicholas Discullio</div>
+            <div class="person-title">Management Team</div>
+          </div>
+          <div class="person-card" role="listitem">
+            <div class="person-name">Brant Gawrys</div>
+            <div class="person-title">Management Team</div>
+          </div>
+          <div class="person-card" role="listitem">
+            <div class="person-name">Michael Wojcicki</div>
+            <div class="person-title">Management Team</div>
+          </div>
+          <div class="person-card" role="listitem">
+            <div class="person-name">Megan Gardner</div>
+            <div class="person-title">Management Team</div>
+          </div>
+          <div class="person-card" role="listitem">
+            <div class="person-name">Sam Daganhardt</div>
+            <div class="person-title">Management Team</div>
+          </div>
+          <div class="person-card" role="listitem">
+            <div class="person-name">Rachel Colaiace</div>
+            <div class="person-title">Management Team</div>
+          </div>
+          <div class="person-card" role="listitem">
+            <div class="person-name">Joseph Wojtanowski</div>
+            <div class="person-title">Management Team</div>
+          </div>
+          <div class="person-card" role="listitem">
+            <div class="person-name">Renee Gamba</div>
+            <div class="person-title">Management Team</div>
+          </div>
+          <div class="person-card" role="listitem">
+            <div class="person-name">Victor Lopes</div>
+            <div class="person-title">Management Team</div>
+          </div>
+          <div class="person-card" role="listitem">
+            <div class="person-name">Annalisa Heppner</div>
+            <div class="person-title">Management Team</div>
+          </div>
+          <div class="person-card" role="listitem">
+            <div class="person-name">Emily Cornelison</div>
+            <div class="person-title">Urban Wildlife Coordinator</div>
+          </div>
+          <div class="person-card" role="listitem">
+            <div class="person-name">Christyl Melendez</div>
+            <div class="person-title">Management Team</div>
+          </div>
+          <div class="person-card" role="listitem">
+            <div class="person-name">Hannah Falvey</div>
+            <div class="person-title">Management Team</div>
+          </div>
+          <div class="person-card" role="listitem">
+            <div class="person-name">Stacey Johnson</div>
+            <div class="person-title">Management Team</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <div class="highlight-strip" role="complementary">
+      <div class="highlight-strip-inner">
+        <div>
+          <h2>Explore Our Parks &amp; Programs</h2>
+          <p>From interactive maps and park directories to division spotlights and attractions, there's more to discover.</p>
+        </div>
+        <a href="parks/index.html" class="strip-cta">Find a Park Near You</a>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="footer-placeholder"></div>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
